@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Untuk Silva Yang Tersayang 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, 
+                #ff9a9e 0%, #fecfef 25%, #fecfef 50%, 
+                #ff9a9e 75%, #fecfef 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            position: relative;
+            cursor: none;
+        }
+
+        @keyframes gradientBG {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Custom Love Cursor */
+        .love-cursor {
+            position: fixed;
+            width: 25px;
+            height: 25px;
+            background: radial-gradient(circle at 30% 30%, #ff69b4, transparent 50%),
+                        radial-gradient(circle at 70% 70%, #ff1493, transparent 50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            transition: transform 0.2s ease;
+            box-shadow: 0 0 25px rgba(255, 105, 180, 0.8);
+            animation: cursorPulse 2s infinite;
+        }
+
+        .love-cursor::after {
+            content: '💖';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes cursorPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        /* Floating Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bg-heart {
+            position: absolute;
+            opacity: 0.1;
+            animation: floatBG 20s infinite linear;
+            font-size: clamp(20px, 5vw, 40px);
+        }
+
+        @keyframes floatBG {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.1; }
+            90% { opacity: 0.1; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+            z-index: 10;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* Animated Title */
+        .love-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff1493, #ff69b4, #ffc0cb, #ff1493);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 3rem;
+            animation: titleShimmer 3s ease-in-out infinite,
+                       titleFloat 6s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-shadow: 0 0 40px rgba(255, 105, 180, 0.6);
+            position: relative;
+        }
+
+        @keyframes titleShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .love-title:hover {
+            transform: scale(1.15) rotate(-3deg);
+            text-shadow: 0 0 60px rgba(255, 105, 180, 0.9);
+            filter: drop-shadow(0 0 30px #ff69b4);
+        }
+
+        /* Love Letter Card */
+        .love-card {
+            max-width: 900px;
+            max-height: 75vh;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(25px);
+            border-radius: 35px;
+            padding: 4rem 3rem;
+            box-shadow: 
+                0 35px 70px rgba(255, 105, 180, 0.35),
+                0 0 0 2px rgba(255, 105, 180, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 182, 193, 0.4);
+            overflow-y: auto;
+            transform: scale(0.8) translateY(60px);
+            opacity: 0;
+            transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+        }
+
+        .love-card.revealed {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .love-card::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .love-card::-webkit-scrollbar-track {
+            background: rgba(255, 182, 193, 0.3);
+            border-radius: 10px;
+        }
+
+        .love-card::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff69b4, #ff1493);
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Interactive Paragraphs */
+        .love-para {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            line-height: 1.85;
+            color: #555;
+            margin-bottom: 2.2rem;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s ease;
+            cursor: pointer;
+            padding: 1rem;
+            border-radius: 20px;
+            background: rgba(255, 182, 193, 0.1);
+            border-left: 5px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-para::before {
+            content: '💕';
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .love-para.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .love-para:hover {
+            background: rgba(255, 105, 180, 0.15);
+            border-left-color: #ff69b4;
+            transform: translateX(15px) scale(1.02);
+            color: #333;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+        }
+
+        .love-para:hover::before {
+            left: 15px;
+            opacity: 1;
+        }
+
+        /* Signature */
+        .love-signature {
+            margin-top: 3.5rem;
+            padding-top: 2rem;
+            border-top: 2px dashed #ff69b4;
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 600;
+            opacity: 0;
+            transform: scale(0.5) rotate(-10deg);
+            transition: all 2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .love-signature.revealed {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        /* Floating Hearts Around Card */
+        .card-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .card-heart {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0.7;
+            animation: orbit 8s infinite linear;
+        }
+
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+        }
+
+        /* Control Buttons */
+        .control-panel {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .ctrl-btn {
+            width: 65px;
+            height: 65px;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .music-btn {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+        }
+
+        .surprise-btn {
+            background: linear-gradient(135deg, #ffc0cb, #ffb6c1);
+            color: #ff1493;
+            font-size: 1.6rem;
+        }
+
+        .ctrl-btn:hover {
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container { padding: 1rem; }
+            .love-card { padding: 2.5rem 2rem; margin: 1rem; }
+            .control-panel { top: 15px; right: 15px; }
+            .ctrl-btn { width: 55px; height: 55px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="love
